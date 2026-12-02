@@ -1,0 +1,188 @@
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100..900&display=swap');
+
+@import "tailwindcss";
+
+@theme{
+    /* رنگ‌های اصلی جدید برای تم iOS-style */
+    --color-primary: #ffffff;
+    --color-solid: #ffffff; /* برای هایلایت و accent */
+    --color-primaryOne: rgba(255, 255, 255, 0.04); /* بک‌گراند شیشه‌ای روشن */
+    --color-primaryTow: rgba(0, 0, 0, 0.04); /* بک‌گراند شیشه‌ای تیره */
+    --color-textColor: rgba(255, 255, 255, 0.9); /* متن اصلی سفید */
+    --color-gray-50: rgba(255, 255, 255, 0.6); /* متن ثانویه */
+    --color-black: #0a0a0a; /* مشکی تیره برای فوتر */
+    
+    /* رنگ‌های اضافی برای تم Liquid Glass */
+    --color-glass-light: rgba(255, 255, 255, 0.08);
+    --color-glass-medium: rgba(255, 255, 255, 0.15);
+    --color-glass-dark: rgba(0, 0, 0, 0.8);
+    --color-accent: #60a5fa; /* آبی روشن برای accent */
+}
+
+html,
+body {
+    color: var(--color-textColor);
+    scroll-behavior: smooth;
+    font-family: "Vazirmatn", sans-serif;
+
+    background: #000;
+    min-height: 100%;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* پس‌زمینه سراسری iOS / Liquid Glass */
+body::before {
+    content: "";
+
+    position: fixed;
+    inset: 0;
+
+    background:
+        radial-gradient(
+            circle at 0% 0%,
+            rgba(255,255,255,0.10),
+            transparent 30%
+        ),
+
+        radial-gradient(
+            circle at 100% 100%,
+            rgba(255,255,255,0.05),
+            transparent 35%
+        ),
+
+        radial-gradient(
+            circle at 50% 50%,
+            rgba(255,255,255,0.03),
+            transparent 40%
+        );
+
+    filter: blur(140px);
+
+    pointer-events: none;
+
+    z-index: -1;
+}
+
+/* برای اینکه محتوا همیشه روی نورها باشه */
+body > * {
+    position: relative;
+    z-index: 1;
+}
+
+::-webkit-scrollbar{
+    display: none;
+}
+
+@layer components{
+    .max-padd-container{
+        @apply mx-auto max-w-[1900px] px-4 lg:px-12
+    }
+    .padd-container{
+        @apply mx-auto px-4 lg:px-12
+    }
+    .flexCenter{
+        @apply flex items-center justify-center
+    }
+    .flexBetween{
+        @apply flex items-center justify-between
+    }
+    .flexStart{
+        @apply flex items-center justify-start
+    }
+    .flexEnd{
+        @apply flex items-center justify-end
+    }
+    
+    /* دکمه‌های به‌روز شده با تم Liquid Glass */
+    .btn-solid{
+        @apply px-6 active:scale-95 py-3 transition bg-white/10 backdrop-blur-md 
+        border border-white/20 text-white text-sm font-light rounded-full 
+        cursor-pointer hover:bg-white/15 hover:border-white/30
+    }
+    .btn-light{
+        @apply px-6 active:scale-95 py-3 transition bg-white/5 backdrop-blur-sm 
+        border border-white/15 text-white/80 text-sm font-light rounded-full 
+        cursor-pointer hover:bg-white/10 hover:text-white
+    }
+    .btn-outline{
+        @apply px-6 active:scale-95 py-3 transition border border-white/20 
+        text-white/80 text-sm font-light rounded-full cursor-pointer 
+        hover:bg-white/5 hover:text-white hover:border-white/30
+    }
+    .btn-white{
+        @apply px-6 active:scale-95 py-3 transition bg-white/10 backdrop-blur-md 
+        border border-white/20 text-white text-sm font-light rounded-full 
+        cursor-pointer hover:bg-white/15 hover:border-white/30
+    }
+    
+    /* کلاس‌های جدید برای تم Liquid Glass */
+    .glass-light{
+        @apply bg-white/5 backdrop-blur-sm border border-white/10
+    }
+    .glass-medium{
+        @apply bg-white/10 backdrop-blur-md border border-white/15
+    }
+    .glass-dark{
+        @apply bg-black/80 backdrop-blur-xl border border-white/10
+    }
+    .glass-accent{
+        @apply bg-[#60a5fa]/20 backdrop-blur-md border border-[#60a5fa]/30
+    }
+}
+
+@layer utilities{
+    .active-link{
+        @apply relative after:w-2/5 after:h-[2px]
+        after:rounded-full after:bg-white
+        after:absolute after:-bottom-0.5 after:right-3
+        text-white font-medium
+    }
+    
+    /* تایپوگرافی به‌روز شده */
+    h1{
+        @apply text-[38px] md:text-[44px] font-bold text-white;
+    }
+    h2{
+        @apply text-[31px] md:text-[38px] font-bold text-white;
+    }
+    h3{
+        @apply text-[24px] md:text-[31px] font-bold text-white;
+    }
+    h4{
+        @apply text-[17px] md:text-[19px] font-bold text-white;
+    }
+    h5{
+        @apply text-[15px] md:text-[16px] font-bold text-white;
+    }
+    p{
+        @apply leading-[1.3] text-[14px] text-white/60 font-light
+    }
+    
+    /* کلاس‌های کمکی جدید */
+    .text-primary{
+        @apply text-white/90
+    }
+    .text-secondary{
+        @apply text-white/60
+    }
+    .text-tertiary{
+        @apply text-white/30
+    }
+    
+    /* گرادیان‌های جدید */
+    .gradient-border{
+        @apply border border-transparent bg-gradient-to-r from-transparent via-white/10 to-transparent
+    }
+    .gradient-overlay{
+        @apply bg-gradient-to-b from-transparent via-black/50 to-black
+    }
+}
+
+@keyframes kenburns {
+  0%   { transform: scale(1); }
+  100% { transform: scale(1.08); }
+}
+.animate-kenburns {
+  animation: kenburns 6s ease-out forwards;
+}

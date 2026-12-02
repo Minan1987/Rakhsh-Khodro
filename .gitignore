@@ -1,0 +1,45 @@
+# Frontend
+Frontend/node_modules/
+Frontend/dist/
+Frontend/.env
+Frontend/.env.*
+!Frontend/.env.example
+
+# Backend
+Backend/bin/
+Backend/obj/
+Backend/.vs/
+Backend/Properties/launchSettings.json
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+secrets.json
+*.pfx
+*.key
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Database backups
+*.bak
+*.mdf
+*.ldf
+
+# Backend local and generated files
+Backend/RakhshKhodroAPI-Publish.zip
+Backend/Program.cs.backup
+Backend/efbundle.exe
+Backend/wwwroot/uploads/
+
+# Development configuration
+Backend/appsettings.Development.json

@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+
+Disallow: /admin/
+Disallow: /user/
+Disallow: /login
+Disallow: /my-Bookings
+Disallow: /blog-admin/
+
+Sitemap: https://rakhshkhodropars.com/sitemap.xml

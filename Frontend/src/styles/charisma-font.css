@@ -1,0 +1,73 @@
+/* =========================================================
+   RAKHSH KHODRO - CHARISMA FONT
+   Put Charisma WOFF2 files in: public/fonts/
+   ========================================================= */
+
+@font-face {
+  font-family: "Charisma";
+  src: url("/fonts/CharismaTF-Light.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Charisma";
+  src: url("/fonts/CharismaTF-Regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Charisma";
+  src: url("/fonts/CharismaTF-Bold.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Charisma";
+  src: url("/fonts/CharismaTF-ExtraBold.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Charisma";
+  src: url("/fonts/CharismaTF-Black.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+}
+
+/* Tailwind CSS v4 font token */
+@theme {
+  --font-sans: "Charisma", ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Global font */
+html,
+body,
+#root {
+  font-family: "Charisma", ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Form controls do not always inherit font consistently */
+button,
+input,
+textarea,
+select,
+option {
+  font: inherit;
+}
+
+/* Keep English/numbers visually clean while using the same family */
+body {
+  font-weight: 400;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
